@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.robot.Commands;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Storage;
-import org.firstinspires.ftc.teamcode.robot.opmode.OpModeStorage;
+//import org.firstinspires.ftc.teamcode.robot.opmode.OpModeStorage;
 
 @Autonomous(name = "red advanced", group = "Autonomous")
 public class autoRedAdvanced extends LinearOpMode {
@@ -36,10 +36,10 @@ public class autoRedAdvanced extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, -90);
-    private final Pose path1 = poseFactory.of(56, 24, -90);
-    private final Pose point2 = poseFactory.of(8, 24, -90);
-    private final Pose point3 = poseFactory.of(8, 8.1945, -90);
-    private final Pose point4Start = poseFactory.of(8, 8.1945, -90);
+    private final Pose path1 = poseFactory.of(56, 11, -90);
+    private final Pose point2 = poseFactory.of(10, 11, -90);
+    private final Pose point3 = poseFactory.of(10, 11, -90);
+    private final Pose point4Start = poseFactory.of(10, 8.4, -90);
     private final Pose point4 = poseFactory.of(56, 117, 90);
     private final Pose point4Control1 = poseFactory.of(34.9468, 24.4013, 0);
     private final Pose point4Control2 = poseFactory.of(0, 114.3884, 0);
@@ -96,8 +96,8 @@ public class autoRedAdvanced extends LinearOpMode {
             telemetry.update();
         }
 
-        OpModeStorage.autonomousEndPose = follower.pose();
-        OpModeStorage.autoPoseValid = true;
+//        OpModeStorage.autonomousEndPose = follower.pose();
+//        OpModeStorage.autoPoseValid = true;
     }
 
     public Path path1() {

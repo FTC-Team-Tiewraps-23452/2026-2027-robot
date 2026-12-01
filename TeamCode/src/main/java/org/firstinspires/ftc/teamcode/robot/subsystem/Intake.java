@@ -17,6 +17,10 @@ public class Intake {
         motor.setPower(1);
     }
 
+    public void reverse() {
+        motor.setPower(-1);
+    }
+
     public void stop() {
         motor.setPower(0);
     }

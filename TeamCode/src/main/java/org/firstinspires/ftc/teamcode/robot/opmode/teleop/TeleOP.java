@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.robot.Commands;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Storage;
-import org.firstinspires.ftc.teamcode.robot.opmode.OpModeStorage;
+//import org.firstinspires.ftc.teamcode.robot.opmode.OpModeStorage;
 
 @TeleOp(name = "TeleOP", group = "TeleOp")
 public class TeleOP extends OpMode {
@@ -28,6 +28,8 @@ public class TeleOP extends OpMode {
     private boolean lastLeftBumper = false;
     private boolean lastRightBumper = false;
     private boolean lastRightTrigger = false;
+
+    private boolean lastA = false;
     private boolean prevY = false;
 
     @Override
@@ -42,10 +44,10 @@ public class TeleOP extends OpMode {
 
         follower = Constants.create(hardwareMap);
 
-        if (OpModeStorage.autoPoseValid) {
-            follower.setPose(OpModeStorage.autonomousEndPose);
-            OpModeStorage.autoPoseValid = false;
-        }
+//        if (OpModeStorage.autoPoseValid) {
+//            follower.setPose(OpModeStorage.autonomousEndPose);
+//            OpModeStorage.autoPoseValid = false;
+//        }
 
         follower.update();
 
@@ -76,6 +78,14 @@ public class TeleOP extends OpMode {
         }
 
         if (!leftBumper && lastLeftBumper && !rightBumper) {
+            schedule(commands.stopIntake());
+        }
+
+        if (gamepad1.a && !lastA) {
+            schedule(commands.reverseIntake());
+        }
+
+        if (!gamepad1.b && lastA && !gamepad1.a) {
             schedule(commands.stopIntake());
         }
 

@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.robot.Commands;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystem.Storage;
-import org.firstinspires.ftc.teamcode.robot.opmode.OpModeStorage;
+//import org.firstinspires.ftc.teamcode.robot.opmode.OpModeStorage;
 
 @Autonomous(name = "red simple push", group = "Autonomous")
 public class autoRedSimplePush extends LinearOpMode {
@@ -33,11 +33,10 @@ public class autoRedSimplePush extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, -90);
-    private final Pose path1 = poseFactory.of(56, 24, -90);
-    private final Pose point2Start = poseFactory.of(56, 24, -90);
-    private final Pose point2 = poseFactory.of(8.5, 71.5468, 180);
-    private final Pose point2Control1 = poseFactory.of(31.091, 30.775, 0);
-    private final Pose point3 = poseFactory.of(8.5, 90.3947, 180);
+    private final Pose path1 = poseFactory.of(56, 11, -90);
+    private final Pose point2 = poseFactory.of(17, 68, 0);
+    private final Pose point3Start = poseFactory.of(17, 68, 0);
+    private final Pose point3 = poseFactory.of(17, 74, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -87,28 +86,19 @@ public class autoRedSimplePush extends LinearOpMode {
             telemetry.update();
         }
 
-        OpModeStorage.autonomousEndPose = follower.pose();
-        OpModeStorage.autoPoseValid = true;
+//        OpModeStorage.autonomousEndPose = follower.pose();
+//        OpModeStorage.autoPoseValid = true;
     }
 
     public Path path1() {
-        return Paths
-                .line(start, path1)
-                .constant(path1)
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return Paths.line(start, path1).linear(start, path1);
     }
 
     public Path path2() {
-        return Paths
-                .curve(point2Start, point2Control1, point2)
-                .linear(point2Start, point2)
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return Paths.line(path1, point2).constant(point2);
     }
 
     public Path path3() {
-        return Paths
-                .line(point2, point3)
-                .constant(point3)
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return Paths.line(point3Start, point3).linear(point3Start, point3);
     }
 }

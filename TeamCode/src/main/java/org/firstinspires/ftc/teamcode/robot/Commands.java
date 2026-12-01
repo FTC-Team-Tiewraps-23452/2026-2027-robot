@@ -13,8 +13,8 @@ public class Commands {
     private final Intake intake;
     private double feedStart;
     private double intakeStart;
-    private final double target = 1000;
-    private final double velocityTolerance = 100;
+    private final double target = 1240;
+    private final double velocityTolerance = 60;
 
     public Commands(Shooter shooter, Storage storage, Intake intake) {
         this.shooter = shooter;
@@ -32,6 +32,14 @@ public class Commands {
     public Command intake() {
         return Command.build()
                 .setStart(intake::intake)
+                .setExecute(() -> {})
+                .setEnd(e -> intake.stop())
+                .requiring(intake);
+    }
+
+    public Command reverseIntake() {
+        return Command.build()
+                .setStart(intake::reverse)
                 .setExecute(() -> {})
                 .setEnd(e -> intake.stop())
                 .requiring(intake);
